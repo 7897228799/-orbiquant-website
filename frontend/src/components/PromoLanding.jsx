@@ -16,6 +16,7 @@ import StoreModal from '../features/promo/StoreModal';
 import { EMPTY_CONFIG } from '../features/promo/promoData';
 import { usePromoMotion } from '../features/promo/usePromoMotion';
 import { DEFAULT_PLAN_STRATEGIES } from '../lib/constants';
+import { apiUrl } from '../lib/api';
 
 /** Marketing shell for the homepage and every public content page. */
 export default function PromoLanding({ user, page = 'home' }) {
@@ -35,7 +36,7 @@ export default function PromoLanding({ user, page = 'home' }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/public/config')
+    fetch(apiUrl('/api/public/config'))
       .then((response) => (response.ok ? response.json() : EMPTY_CONFIG))
       .then((payload) => {
         if (active) setConfig(payload);
@@ -57,7 +58,7 @@ export default function PromoLanding({ user, page = 'home' }) {
     setMessage('');
 
     try {
-      const response = await fetch('/api/payments/order', {
+      const response = await fetch(apiUrl('/api/payments/order'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -87,7 +88,7 @@ export default function PromoLanding({ user, page = 'home' }) {
         theme: { color: '#e99b35' },
         handler: async (result) => {
           try {
-            const verifyResponse = await fetch('/api/payments/verify', {
+            const verifyResponse = await fetch(apiUrl('/api/payments/verify'), {
               method: 'POST',
               credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
@@ -132,7 +133,7 @@ export default function PromoLanding({ user, page = 'home' }) {
   return (
     <div className="landing promo-landing">
       <div className="promo-top-strip">
-        <span>ORBIQUANT</span> <span aria-hidden="true" />
+        <span>ORBIQUANT</span>
         <span className="promo-no-trades">NO TRADING ON THIS WEBSITE</span>
       </div>
 

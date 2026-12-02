@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import Brand from './Brand';
+import { apiUrl, wsUrl } from '../lib/api';
 import '../performance.css';
 const BROKERS=['Angel One','Zerodha','Dhan','Kotak Neo'];
 export default function PrivateMarketExplorer(){
@@ -10,7 +11,7 @@ export default function PrivateMarketExplorer(){
   let cancelled=false;
   const load=async()=>{
    try{
-    const res=await fetch(`/api/local/markets?broker=${encodeURIComponent(broker)}`);
+    const res=await fetch(apiUrl(`/api/local/markets?broker=${encodeURIComponent(broker)}`));
     const data=await res.json();
     if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'Local API unavailable');
     if(!cancelled){setOut(data);setError('')}
@@ -21,7 +22,7 @@ export default function PrivateMarketExplorer(){
  useEffect(()=>{
   if(broker!=='Angel One'){setStreamStatus('Snapshot mode');setTicks({});return;}
   let alive=true;let sock;let retry;let needsLogin=false;
-  const open=()=>{if(!alive)return;setStreamStatus('Connecting…');sock=new WebSocket(`${window.location.protocol==='https:'?'wss':'ws'}://${window.location.host}/api/local/angel/stream`);
+  const open=()=>{if(!alive)return;setStreamStatus('Connecting…');sock=new WebSocket(wsUrl('/api/local/angel/stream'));
    sock.onmessage=(event)=>{try{const d=JSON.parse(event.data);if(d.error){setStreamStatus(d.error);if(d.status==='reauth_required')needsLogin=true;return;}if(d.status==='connected')setStreamStatus('Connected — waiting for exchange ticks');if(d.symbol&&typeof d.price==='number'){setTicks(t=>({...t,[d.symbol]:d}));setStreamStatus('Tick stream connected')}}catch{}};
    sock.onclose=()=>{if(!alive)return;if(needsLogin){setStreamStatus('Fresh Angel login required — run CONFIGURE_ANGEL_ONE_LOCAL.py and restart server');return;}setStreamStatus('Disconnected — retrying');retry=setTimeout(open,8000)};sock.onerror=()=>{setStreamStatus('Feed connection error')};
   };open();return()=>{alive=false;clearTimeout(retry);if(sock)sock.close()};

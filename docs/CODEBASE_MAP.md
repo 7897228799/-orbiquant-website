@@ -5,8 +5,9 @@ Generated: 2026-11-23T09:50:33.530Z
 ## Core architecture
 
 - **Frontend:** React/Vite, `frontend/src`; root composition in `app/App.jsx`, route table in `app/AppRoutes.jsx`.
-- **Backend:** FastAPI, `backend/app`; do not assume that all local routes are deployed to Render.
+- **Backend:** FastAPI, `backend/app`; deployment entry point `promo_entry.py` can serve the SPA and API together.
 - **Public hosting:** Firebase Hosting project `orbiquant-e87d6`, serving `frontend/dist`. See `docs/LIVE_DEPLOYMENT.md`.
+- **AWS target:** one App Runner container from `Dockerfile.render` plus RDS PostgreSQL. See `deploy/aws/README.md`.
 - **Backtest data:** Manually published historical Net P&L is separate from synthetic Replay visuals.
 - **Broker integrations:** Four brokers are available as selections; a UI option does **not** prove authenticated API connectivity.
 
@@ -14,12 +15,12 @@ Generated: 2026-11-23T09:50:33.530Z
 
 | Path | Responsibility |
 |---|---|
-| `frontend/src/main.jsx` | Frontend entrypoint; mounts `App` and global footer/CIN |
+| `frontend/src/main.jsx` | Frontend entrypoint; mounts `App` and analytics consent |
 | `frontend/src/AnalyticsConsent.jsx` | Cookie-consent gate for Google Analytics |
 | `frontend/src/app/App.jsx` | Root composition: router, auth provider, intro, transitions |
 | `frontend/src/app/AppRoutes.jsx` | Route table and protected-route wrapping |
 | `frontend/src/context/AuthContext.jsx` | Session state, refresh and logout provider |
-| `frontend/src/lib/api.js` | Shared JSON fetch client for the FastAPI backend |
+| `frontend/src/lib/api.js` | API base URL, JSON fetch wrapper and WebSocket URL helper |
 | `frontend/src/lib/constants.js` | Brokers, indices, company details, plans, strategy limits |
 | `frontend/src/components/Brand.jsx` | Logo component |
 | `frontend/src/components/BrokerPreference.jsx` | Broker selection helpers, query state and localStorage |
@@ -29,10 +30,10 @@ Generated: 2026-11-23T09:50:33.530Z
 | `frontend/src/components/PromoLanding.jsx` | Marketing page shell; composes promo sections |
 | `frontend/src/components/PerformanceDashboard.jsx` | Performance page with CSV import and equity chart |
 | `frontend/src/components/PrivateMarketExplorer.jsx` | Protected market explorer with WebSocket/local feed |
-| `frontend/src/components/PasswordRecovery.jsx` | OTP-based `/forgot-password` flow |
 | `frontend/src/components/RouteTransition.jsx` | Scroll restoration and page titles |
 | `frontend/src/components/StrategiesPage.jsx` | Public strategy catalogue |
 | `frontend/src/features/auth/AuthForm.jsx` | Sign-in and registration form |
+| `frontend/src/features/auth/ForgotPasswordPage.jsx` | Email reset-link request page (live parity) |
 | `frontend/src/features/auth/ResetPasswordPage.jsx` | Token-based password reset |
 | `frontend/src/features/auth/Protected.jsx` | Authentication guard |
 | `frontend/src/features/account/AccountPage.jsx` | Signed-in account preferences |
@@ -66,26 +67,26 @@ Generated: 2026-11-23T09:50:33.530Z
 | `frontend/src/performance.css` | Performance page styles |
 | `frontend/src/components/Hero3D.css` | Cinematic animation / visual assets |
 | `frontend/src/components/strategies-page.css` | Strategy catalogue styles |
-| `frontend/src/components/password-recovery.css` | Password recovery styles |
 | `frontend/src/features/replay/strategy-replay.css` | Replay page styles |
 
 ## Backend file inventory
 
 | Path | Responsibility |
 |---|---|
-| `backend/app/__init__.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/angel_live_ws.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/angel_session.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/broker_connections.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/export_opted_in.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/leads.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/local_broker_market.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/orbiquant_broker_registry.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/orbiquant_dhan_data_readonly.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/payments.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/performance.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/promo_entry.py` | API / services / data access (inspect symbols inside) |
-| `backend/app/promo_main.py` | API / services / data access (inspect symbols inside) |
+| `backend/app/__init__.py` | Package marker |
+| `backend/app/angel_live_ws.py` | Local Angel One WebSocket bridge |
+| `backend/app/angel_session.py` | Angel One local session/token handling |
+| `backend/app/broker_connections.py` | Encrypted broker connection storage |
+| `backend/app/export_opted_in.py` | Opt-in account export utility |
+| `backend/app/leads.py` | Accounts, sessions, preferences, reset-link flow |
+| `backend/app/local_broker_market.py` | Read-only local broker market snapshots |
+| `backend/app/orbiquant_broker_registry.py` | Broker display metadata and registry |
+| `backend/app/orbiquant_dhan_data_readonly.py` | Read-only Dhan data helper |
+| `backend/app/payments.py` | Razorpay orders, verification and webhook |
+| `backend/app/performance.py` | User-imported trade CSV data |
+| `backend/app/promo_entry.py` | Deployment entry point serving SPA plus API |
+| `backend/app/promo_main.py` | FastAPI composition, CORS and public endpoints |
+| `backend/app/password_reset.py` | Optional email-OTP recovery flow |
 
 ## Critical flows to test
 
@@ -106,6 +107,9 @@ Generated: 2026-11-23T09:50:33.530Z
 - Auth or payments: trace route, API client, then backend; never patch only the UI.
 - SEO: `frontend/scripts/build-seo-pages.cjs` (when present).
 - Deployment and live-only patches: `docs/LIVE_DEPLOYMENT.md`, `deploy/firebase/live-patches/`.
+- API contract: `docs/API_REFERENCE.md`.
+- Environment variables: `docs/ENVIRONMENT.md`.
+- AWS deployment: `deploy/aws/README.md`.
 
 **Retired in 2026-12 refactor:** the old monolithic `frontend/src/App.jsx` and the inline components previously inside `PromoLanding.jsx`. Their behavior now lives in the modules above.
 

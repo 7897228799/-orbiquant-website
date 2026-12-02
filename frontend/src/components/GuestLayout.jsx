@@ -26,8 +26,12 @@ export default function GuestLayout({ children }) {
       <footer className="oq-auth-footer">
         © {new Date().getFullYear()} Orbiquant · Promotional access only ·{' '}
         <Link to="/privacy">Privacy & Contact Consent</Link>
-        <div
+        <small
+          id="orbiquant-company-cin"
           style={{
+            display: 'block',
+            width: '100%',
+            fontFamily: 'inherit',
             fontSize: '12px',
             color: 'inherit',
             opacity: 0.85,
@@ -37,7 +41,7 @@ export default function GuestLayout({ children }) {
           }}
         >
           CIN: {COMPANY.cin}
-        </div>
+        </small>
       </footer>
     </div>
   );

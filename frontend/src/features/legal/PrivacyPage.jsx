@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import GuestLayout from '../../components/GuestLayout';
-import { COMPANY } from '../../lib/constants';
 
 /** Privacy, consent and company registration information. */
 export default function PrivacyPage() {
@@ -9,11 +8,6 @@ export default function PrivacyPage() {
       <main className="oq-privacy">
         <span className="oq-kicker">PRIVACY & CONTACT CHOICES</span>
         <h1>How your details are used</h1>
-        <p className="oq-company-registration">
-          <strong>{COMPANY.name}</strong>
-          <br />
-          CIN: {COMPANY.cin}
-        </p>
         <p>
           Orbiquant's promotional website accepts your name, email, mobile number, and a password to
           create an account. It stores only a password hash, never your original password. You can

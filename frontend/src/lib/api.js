@@ -1,4 +1,26 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const RAW_API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+
+/**
+ * Backend origin for production builds (for example the AWS or Render API).
+ * Empty in local development so Vite's `/api` proxy is used.
+ */
+export const API_BASE = RAW_API_BASE.replace(/\/+$/, '');
+
+/** Absolute URL for an API path. */
+export function apiUrl(path) {
+  return `${API_BASE}${path}`;
+}
+
+/** Absolute WebSocket URL for a backend path. */
+export function wsUrl(path) {
+  if (!API_BASE) {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${protocol}//${window.location.host}${path}`;
+  }
+  const url = new URL(API_BASE);
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${url.origin}${path}`;
+}
 
 /**
  * Small JSON fetch wrapper used by the promotional website.
@@ -8,7 +30,7 @@ export async function api(path, options = {}) {
   let response;
 
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    response = await fetch(apiUrl(path), {
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       ...options,

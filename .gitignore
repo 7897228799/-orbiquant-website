@@ -89,3 +89,6 @@ backend/data/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Public production build configuration (contains no secrets)
+!frontend/.env.production

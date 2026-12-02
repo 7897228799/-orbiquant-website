@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {Link} from 'react-router-dom';
 import Brand from './Brand';
+import { apiUrl } from '../lib/api';
 import '../performance.css';
 
 const money=(n)=>n==null?'—':(n<0?'-₹':'₹')+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2,minimumFractionDigits:2});
@@ -62,13 +63,13 @@ const years=[2024,2025,2026,2027];
 export default function PerformanceDashboard(){
   const [all,setAll]=useState([]);const [status,setStatus]=useState('Loading imported trades…');const [busy,setBusy]=useState(false);
   const [filter,setFilter]=useState('all');const [year,setYear]=useState(new Date().getFullYear());const [csvName,setCsvName]=useState('');
-  const refresh=async()=>{const res=await fetch('/api/performance',{credentials:'include'});if(!res.ok)throw Error('Session expired. Sign in again.');const d=await res.json();setAll(d.trades||[]);setStatus(d.trades?.length?'Showing imported, unverified CSV trade data.':'No trades imported. Upload your actual broker trade report CSV.');};
+  const refresh=async()=>{const res=await fetch(apiUrl('/api/performance'),{credentials:'include'});if(!res.ok)throw Error('Session expired. Sign in again.');const d=await res.json();setAll(d.trades||[]);setStatus(d.trades?.length?'Showing imported, unverified CSV trade data.':'No trades imported. Upload your actual broker trade report CSV.');};
   useEffect(()=>{refresh().catch(e=>setStatus(e.message))},[]);
   const importFile=async e=>{
     const file=e.target.files?.[0];if(!file)return;setBusy(true);setCsvName(file.name);
     try{if(file.size>1_000_000)throw Error('CSV limit 1MB.');const trades=parseCSV(await file.text());
       if(!window.confirm(`Replace previous imported trades with ${trades.length} rows from ${file.name}? Use only actual NET P&L after all charges.`))return;
-      const r=await fetch('/api/performance/import',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({trades,confirm_net_after_costs:true})});const data=await r.json();if(!r.ok)throw Error(data.detail||'Import failed');await refresh();setStatus(`${data.imported_count} net-P&L trades imported from ${file.name}. Data is NOT independently broker-verified.`);
+      const r=await fetch(apiUrl('/api/performance/import'),{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({trades,confirm_net_after_costs:true})});const data=await r.json();if(!r.ok)throw Error(data.detail||'Import failed');await refresh();setStatus(`${data.imported_count} net-P&L trades imported from ${file.name}. Data is NOT independently broker-verified.`);
     }catch(ex){setStatus(ex.message)}finally{setBusy(false);e.target.value=''};
   };
   const current=useMemo(()=>{

@@ -44,7 +44,7 @@ export default function PromoHero({ onInstall }) {
     <div className="orb-hero-shell">
       <div className="orb-hero-copy">
         <div className="orb-eyebrow"><span className="orb-eyebrow-dot"/> ORBIQUANT · MARKET INTELLIGENCE <span className="orb-eyebrow-arrow">↗</span></div>
-        <h1>Market insights.<br/><span className="orb-heading-accent">One powerful</span><br/>trading app.<br/><span className="orb-heading-outline">Coming soon.</span></h1>
+        <h1>Market insights.<br/><span className="orb-heading-accent">One powerful</span><br/>trading app.</h1>
         <p className="orb-hero-description">Discover Orbiquant, an upcoming platform experience for Indian options traders exploring NIFTY, BANKNIFTY and SENSEX market insights. Learn about our planned rule-based options strategies, trading dashboard and risk management tools. Explore the platform preview and register your interest today. Broker authentication, live trading and subscriptions are planned for the official app after launch and required approvals.</p>
         <div className="orb-hero-actions">
           <ReplayHeroLink className="orb-primary-cta" to="/replay">Try a Strategy <span aria-hidden="true">↗</span></ReplayHeroLink>

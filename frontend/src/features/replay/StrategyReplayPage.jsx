@@ -81,8 +81,8 @@ function ReplaySession({ strategy, session, selectedDate }) {
           <h2 id="replay-pnl-title">Historical Net Profit / Loss</h2>
           {publication.state === 'loading' ? <p role="status">Loading published result...</p> :
            publication.state === 'error' ? <p role="status">Unable to load results. Please try again.</p> :
-           !publication.record ? <p role="status">No result uploaded for this strategy and date.</p> :
-           publication.record.status === 'no_trade' ? <p className="oq-manual-pnl-amount">No Trade</p> :
+           !publication.record ? <p role="status">No Trade Signal (No data uploaded)</p> :
+           publication.record.status === 'no_trade' ? <p className="oq-manual-pnl-amount">No Trade Signal</p> :
            <p className={publication.record.net_pnl < 0 ? 'oq-manual-pnl-amount oq-manual-pnl-loss' : 'oq-manual-pnl-amount oq-manual-pnl-profit'}
              data-manual-net={publication.record.net_pnl}>{money(publication.record.net_pnl)}</p>}
           {publication.record && <p className="oq-manual-pnl-source">
@@ -136,9 +136,7 @@ export default function StrategyReplayPage() {
             </select>
           </label>
           <p className="oq-replay-calendar-notice" role="note">
-            DEMO ONLY — candles and the E/X Buy/Sell markers are fictional visuals, not the strategy's actual trades.
-            Historical Net P&amp;L is taken only from manually uploaded backtest/paper results, never from demo candles.
-            Missing dates show No result uploaded. Exchange holidays are not separately validated.
+            Historical Backtest - Illustrative Chart
           </p>
         </div>
         {session ? (

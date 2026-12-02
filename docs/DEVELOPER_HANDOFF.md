@@ -1,45 +1,56 @@
-# ORBIQUANT â€” Developer Handoff
+# Developer handoff
 
-## Purpose
-Indian options strategy SaaS with a React/Vite frontend and a FastAPI backend.
-Check implementation details in the current source; previous scripts and public GitHub
-may not match the local Windows working tree.
+This is the short operational summary. The full documentation lives in:
 
-## Runtime layout
+- `docs/ARCHITECTURE.md` — runtime architecture and module map
+- `docs/DEVELOPER_GUIDE.md` — setup and common change recipes
+- `docs/API_REFERENCE.md` — every endpoint
+- `docs/ENVIRONMENT.md` — environment variables
+- `docs/LIVE_DEPLOYMENT.md` — current live hosting
+- `deploy/aws/README.md` — AWS hosting
 
-- `frontend/src/`: React UI, navigation, strategy/replay components and styles
-- `frontend/firebase.json`: Firebase Hosting settings (do not recreate blindly)
-- `backend/app/`: API, authentication, broker/data integrations
-- `backend/tests/`: available backend tests
-- `scripts/orbiquant-code-audit.cjs`: dependency-free code quality inventory
-- `.orbiquant-reports/ORBIQUANT_CODE_AUDIT.md`: generated local review report
+## Current production
+
+| Layer | Host |
+|---|---|
+| Website | Firebase Hosting, project `orbiquant-e87d6` |
+| Frontend folder | `frontend/dist` |
+| Backend | `https://orbiquant-backend.onrender.com` |
+| Database | PostgreSQL |
+| Repository | `https://github.com/7897228799/orbiquant-trading` |
+
+A GitHub push does not deploy the website.
 
 ## Non-negotiable product behaviour
 
 - Trading must remain paper-only; never enable real orders as part of cleanup.
-- Preserve user accounts, backend authorization, database IDs, Razorpay and plan validation.
+- Preserve accounts, backend authorization, database IDs, Razorpay validation and plan
+  limits.
 - Preserve the 3D bull, opening cinematic, route-specific pages and broker auto-select.
-- Preserve demo Replay candles and **demo** E/X markers; these are not real executions.
-- Public historical P&L must come from the operator's published daily records, not synthetic candles.
-- Four strategies: ThetaShield, TrendArmor, Decaymax, SleepTight.
-- Supported brokers: Zerodha, Angel One, Dhan, Kotak Neo.
-- Treat secrets, broker credentials, .env, customer data and private strategy logic as sensitive.
+- Preserve demo Replay candles and demo E/X markers; they are not real executions.
+- Public historical P&L comes only from operator-published daily records.
+- Strategies: ThetaShield, TrendArmor, Decaymax, SleepTight.
+- Brokers: Zerodha, Angel One, Dhan, Kotak Neo.
+- Keep the company CIN and support details in the footer.
+- Never commit `.env`, broker tokens, customer data or private databases.
 
 ## Repeatable checks
 
 ```powershell
 cd frontend
 npm run build
+
 cd ..
-node scripts/orbiquant-code-audit.cjs
+python -m compileall -q backend/app backend/tests
+git diff --check
 ```
 
-Run existing frontend/backend tests as available. Review the audit's *potential* orphan
-and debug findings manually; do not run blanket dead-code deletion. Smoke-test login,
-register, broker selection, pricing/payment, admin publishing and calendar replay.
+Smoke-test the public routes, login, registration, account, forgot/reset password, replay,
+plans, performance and market pages. Some broker and payment features need credentials and
+must be tested only in an approved environment.
 
-## Deployment
+## Deployment rule
 
-Cleanup does not deploy. Compare `git status` and current local files with `main`
-before committing. Do not overwrite uncommitted work. After review and approval,
-deploy with the **existing** `frontend/firebase.json` project configuration.
+Cleanup and refactoring do not deploy. Compare `git status` and the build against the live
+site before committing or deploying. Use the existing Firebase project for the current
+host, or follow `deploy/aws/README.md` for the AWS migration.

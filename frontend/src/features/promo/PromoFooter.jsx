@@ -29,8 +29,12 @@ export default function PromoFooter({ user, onOpenApp }) {
       <button type="button" onClick={onOpenApp}>
         Download the app ↗
       </button>
-      <div
+      <small
+        id="orbiquant-company-cin"
         style={{
+          display: 'block',
+          width: '100%',
+          fontFamily: 'inherit',
           fontSize: '12px',
           color: 'inherit',
           opacity: 0.85,
@@ -40,7 +44,7 @@ export default function PromoFooter({ user, onOpenApp }) {
         }}
       >
         CIN: {COMPANY.cin}
-      </div>
+      </small>
     </footer>
   );
 }

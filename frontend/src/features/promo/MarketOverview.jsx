@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MARKET_INDICES } from '../../lib/constants';
+import { apiUrl, wsUrl } from '../../lib/api';
 import TradingViewTape from './TradingViewTape';
 
 /**
@@ -30,9 +31,7 @@ export default function MarketOverview({ onInstall }) {
     const connect = () => {
       if (!mounted || requireLogin) return;
       setLocalFeedStatus('Connecting to Angel One…');
-      socket = new WebSocket(
-        `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/local/angel/stream`,
-      );
+      socket = new WebSocket(wsUrl('/api/local/angel/stream'));
 
       socket.onmessage = (event) => {
         let tick;
@@ -88,7 +87,7 @@ export default function MarketOverview({ onInstall }) {
 
     async function load() {
       try {
-        const response = await fetch('/api/public/markets', { cache: 'no-store' });
+        const response = await fetch(apiUrl('/api/public/markets'), { cache: 'no-store' });
         if (!response.ok) throw new Error('feed unavailable');
         const payload = await response.json();
         if (active) setData(payload);

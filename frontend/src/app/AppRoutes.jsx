@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import PromoLanding from '../components/PromoLanding';
 import PerformanceDashboard from '../components/PerformanceDashboard';
 import PrivateMarketExplorer from '../components/PrivateMarketExplorer';
-import PasswordRecovery from '../components/PasswordRecovery';
+import ForgotPasswordPage from '../features/auth/ForgotPasswordPage';
 import AuthForm from '../features/auth/AuthForm';
 import ResetPasswordPage from '../features/auth/ResetPasswordPage';
 import Protected from '../features/auth/Protected';
@@ -26,7 +26,7 @@ export default function AppRoutes() {
       <Route path="/replay" element={<PromoLanding key="replay" user={user} page="replay" />} />
       <Route path="/login" element={<AuthForm mode="login" />} />
       <Route path="/register" element={<AuthForm mode="register" />} />
-      <Route path="/forgot-password" element={<PasswordRecovery />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route
         path="/account"
