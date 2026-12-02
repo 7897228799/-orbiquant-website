@@ -116,6 +116,8 @@ async def public_markets():
 # Promotional account endpoints ONLY; no portfolio, payments, broker tokens, strategies or orders.
 from .leads import router as leads_router
 app.include_router(leads_router)
+from .password_reset import router as password_reset_router
+app.include_router(password_reset_router)
 from .performance import router as performance_router
 app.include_router(performance_router)
 from .local_broker_market import router as local_market_router
@@ -124,6 +126,8 @@ from .angel_live_ws import router as angel_stream_router
 app.include_router(angel_stream_router)
 from .payments import router as payments_router
 app.include_router(payments_router)
+from .broker_connections import router as broker_connections_router
+app.include_router(broker_connections_router)
 # Always respond 404 for other API paths, even when a SPA frontend is mounted at /.
 @app.api_route('/api/{rest_of_path:path}',methods=['GET','POST','PUT','PATCH','DELETE'])
 def reject_other_api(rest_of_path:str):

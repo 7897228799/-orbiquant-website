@@ -2,6 +2,9 @@ import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 import Brand from './Brand';
 import PromoHero from './PromoHero';
+import { withBroker } from './BrokerPreference';
+import StrategiesPage from './StrategiesPage';
+import StrategyReplayPage from '../features/replay/StrategyReplayPage';
 
 function WhatsAppIcon(){return <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 3.5 17.08L2 22l5.04-1.45a10 10 0 1 0 5-18.55Zm0 18.17a8.15 8.15 0 0 1-4.16-1.14l-.3-.18-2.99.86.9-2.92-.19-.31a8.16 8.16 0 1 1 6.74 3.69Zm4.49-6.12c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.25-1.48-1.39-1.73-.14-.25-.02-.39.11-.52.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.87-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31s-.87.85-.87 2.06.89 2.38 1.01 2.54c.12.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.52.6.19 1.15.16 1.59.1.48-.07 1.48-.6 1.69-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>}
 function TelegramIcon(){return <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 3.4 18.7 20c-.25 1.18-.94 1.46-1.91.92l-5.3-3.91-2.55 2.45c-.28.28-.52.52-1.08.52l.38-5.38 9.8-8.86c.43-.38-.09-.59-.66-.21L5.26 13.1.04 11.47c-1.14-.36-1.16-1.14.24-1.69L20.7 1.9c.94-.35 1.77.22 1.3 1.5Z"/></svg>}
@@ -67,7 +70,7 @@ function StoreModal({open,onClose,playUrl}){
   return <div className="promo-modal-scrim" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
     <div className="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
       <button type="button" className="promo-close" aria-label="Close download prompt" onClick={onClose}>×</button>
-      <span className="promo-modal-orbit">â—Ž</span><span className="promo-kicker">THE ORBIQUANT APP</span>
+      <span className="promo-modal-orbit" aria-hidden="true">◎</span><span className="promo-kicker">THE ORBIQUANT APP</span>
       <h2 id="promo-modal-title">Everything happens <em>in the app.</em></h2>
       <p>Strategies, broker connections, subscriptions and trading will be available through the official Orbiquant app after launch and any required approvals. This website is for information only.</p>
       {playUrl?<a className="promo-store-link" target="_blank" rel="noopener noreferrer" href={playUrl}><span>▶</span><span><small>GET IT ON</small><strong>Google Play</strong></span></a>:<div className="promo-not-yet"><strong>App coming to Google Play</strong><span>Store listing is not published/linked yet. Check our community channels for launch updates.</span></div>}
@@ -157,9 +160,71 @@ function MarketOverview({onInstall}){
   </section>
 }
 
+
+/* ORBIQUANT_PLAN_STRATEGY_SELECTOR */
+function OrbiquantPlanStrategySelector({ plan, selected, onChange }) {
+
+
+  const strategies = [
+    "ThetaShield",
+    "TrendArmor",
+    "Decaymax",
+    "SleepTight"
+  ];
+
+  const limit = plan === "Pro" ? 4 : 2;
+
+  function toggleStrategy(name) {
+    onChange(current => {
+      if (name === "ThetaShield") return current;
+      if (current.includes(name)) {
+        return current.filter(x => x !== name);
+      }
+      if (current.length >= limit) return current;
+      return [...current, name];
+    });
+  }
+
+  return (
+    <div style={{
+      marginTop: "18px",
+      padding: "16px",
+      border: "1px solid rgba(245,158,11,.35)",
+      borderRadius: "12px",
+      background: "rgba(245,158,11,.06)"
+    }}>
+      <div style={{fontWeight:800, marginBottom:"8px"}}>
+        Select Your Strategies
+      </div>
+      <div style={{fontSize:"12px",opacity:.7,marginBottom:"12px"}}>
+        Select up to {limit} strategies ({selected.length}/{limit} selected)
+      </div>
+
+      {strategies.map(name => (
+        <label key={name} style={{
+          display:"flex",
+          alignItems:"center",
+          gap:"10px",
+          padding:"9px 0",
+          cursor:"pointer",
+          fontSize:"14px"
+        }}>
+          <input
+            type="checkbox"
+            checked={name === "ThetaShield" || selected.includes(name)}
+            disabled={name === "ThetaShield" || (!selected.includes(name) && selected.length >= limit)}
+            onChange={() => toggleStrategy(name)}
+          />
+          <span>{name}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+const orbiquantBrokerLoginUrl = (broker) =>
+  "/login?broker=" + encodeURIComponent(broker);
 export default function PromoLanding({user,page='home'}){
   usePromoMotion();
-  useEffect(()=>{window.scrollTo({top:0,left:0,behavior:'instant'});},[page]);
   const [config,setConfig]=useState(EMPTY_CONFIG);
   const [modal,setModal]=useState(false);
   const [menuOpen,setMenuOpen]=useState(false);
@@ -167,6 +232,7 @@ export default function PromoLanding({user,page='home'}){
   useEffect(()=>{let active=true;fetch('/api/public/config').then(r=>r.ok?r.json():EMPTY_CONFIG).then(x=>{if(active)setConfig(x)}).catch(()=>{});return()=>{active=false}},[]);
   const [selectedBroker,setSelectedBroker]=useState('Zerodha');
   const [paymentBusy,setPaymentBusy]=useState(false);
+  const [planStrategies,setPlanStrategies]=useState({Basic:["ThetaShield"],Pro:["ThetaShield"]});
   async function startRazorpayCheckout(plan){
     if(!user){window.location.href='/login';return;} if(paymentBusy)return;
     setPaymentBusy(true);setMessage('');
@@ -184,21 +250,23 @@ export default function PromoLanding({user,page='home'}){
   const noWhatsApp=()=>setMessage('WhatsApp Channel link will be added before launch.');
   const noTelegram=()=>setMessage('Telegram link will be added before launch.');
   return <div className="landing promo-landing">
-    <div className="promo-top-strip"><span>ORBIQUANT</span> <span>Official App Coming Soon · Website Preview Only</span><span className="promo-no-trades">NO TRADING ON THIS WEBSITE</span></div>
-    <nav className="public-nav promo-nav"><a href="/" aria-label="Go to Orbiquant home" onClick={()=>setMenuOpen(false)}><Brand/></a><button className="promo-menu-toggle" type="button" aria-label={menuOpen?'Close navigation menu':'Open navigation menu'} aria-expanded={menuOpen} aria-controls="promo-nav-links" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?'×':'☰'}</button><div id="promo-nav-links" className={'public-nav-links '+(menuOpen?'promo-links-open':'')}><a href="/market-watch" onClick={()=>setMenuOpen(false)}>Market Watch</a><a href="/features" onClick={()=>setMenuOpen(false)}>Explore App</a><a href="/brokers" onClick={()=>setMenuOpen(false)}>Brokers</a><a href="/plans" onClick={()=>setMenuOpen(false)}>Plans</a><a href="/community" onClick={()=>setMenuOpen(false)}>Community</a><a href={user?"/account":"/login"} onClick={()=>setMenuOpen(false)}>{user?"My Account":"Login / Sign Up"}</a></div><button className="btn btn-orange btn-small promo-navbar-cta" onClick={()=>{setMenuOpen(false);appPrompt()}}>Get the App ↗</button></nav>
+    <div className="promo-top-strip"><span>ORBIQUANT</span> <span aria-hidden="true"></span><span className="promo-no-trades">NO TRADING ON THIS WEBSITE</span></div>
+    <nav className="public-nav promo-nav"><Link to="/" aria-label="Go to Orbiquant home" onClick={()=>setMenuOpen(false)}><Brand/></Link><button className="promo-menu-toggle" type="button" aria-label={menuOpen?'Close navigation menu':'Open navigation menu'} aria-expanded={menuOpen} aria-controls="promo-nav-links" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?'×':'☰'}</button><div id="promo-nav-links" className={'public-nav-links '+(menuOpen?'promo-links-open':'')}><Link to="/market-watch" onClick={()=>setMenuOpen(false)}>Market Watch</Link><Link to="/features" onClick={()=>setMenuOpen(false)}>Explore App</Link><Link to="/brokers" onClick={()=>setMenuOpen(false)}>Brokers</Link><Link to="/strategies" aria-current={page === "strategies" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Strategies</Link><Link to="/plans" onClick={()=>setMenuOpen(false)}>Plans</Link><Link to="/community" onClick={()=>setMenuOpen(false)}>Community</Link><Link to={user?"/account":"/login"} onClick={()=>setMenuOpen(false)}>{user?"My Account":"Login / Sign Up"}</Link></div><button className="btn btn-orange btn-small promo-navbar-cta" onClick={()=>{setMenuOpen(false);appPrompt()}}>Get the App ↗</button></nav>
     {page==='home'&&<div id="top"><PromoHero onInstall={appPrompt}/></div>}
 {page==='home'&&<section className="promo-section" aria-label="Broker integrations preview" style={{padding:'28px 16px',textAlign:'center'}}>
 <h2 style={{fontSize:'clamp(22px,3vw,32px)',marginBottom:18}}>Explore Our Brokers</h2>
 <div style={{display:'flex',justifyContent:'center',flexWrap:'wrap',gap:14}}>
 {[['Zerodha','zerodha'],['Angel One','angel'],['Dhan','dhan'],['Kotak Neo','kotak']].map(([name,slug])=>
-<Link to={(user?'/account':'/register')+'?broker='+encodeURIComponent(name)} key={slug} aria-label={'Select '+name+' and continue to Orbiquant registration'} data-flow="oq-broker-onboard-v1" style={{display:'flex',alignItems:'center',gap:10,padding:'12px 16px',border:'1px solid #454550',borderRadius:14,background:'#191a22',color:'#fff',fontSize:15,fontWeight:600,textDecoration:'none',cursor:'pointer'}}>
+<Link to={withBroker(user ? "/account" : "/register", name)} key={slug} aria-label={"Select " + name + " and continue to Orbiquant " + (user ? "account" : "registration")} data-flow="oq-broker-onboard-v1" style={{display:'flex',alignItems:'center',gap:10,padding:'12px 16px',border:'1px solid #454550',borderRadius:14,background:'#191a22',color:'#fff',fontSize:15,fontWeight:600,textDecoration:'none',cursor:'pointer'}}>
 <img src={'/broker-icons/'+slug+'.png'} alt={name+' icon'} width="36" height="36" style={{objectFit:'contain',borderRadius:6,background:'#fff'}} onError={e=>{const img=e.currentTarget;if(!img.dataset.fallback){img.dataset.fallback='1';img.src='/broker-icons/'+slug+'.svg';}}}/>
 <span>{name}</span>
 </Link>)}
 </div>
 <p style={{fontSize:12,opacity:0.75,marginTop:16}}>Broker integrations are planned. Live broker connections are not available on this website.</p>
 </section>}
-    {page!=='home'&&<header className="promo-subpage-hero"><span className="promo-kicker">ORBIQUANT · EXPLORE</span><h1>{({market:'Market Watch',features:'Explore the App',plans:'Plans & Pricing',community:'Our Community'})[page]}</h1><p>{({market:'Track the three headline indices with data available only from an authorised feed.',features:'Explore Orbiquant features planned for the official trading app.',plans:'Compare plans before the app launches; no payment is collected on this preview website.',community:'Connect with Orbiquant through our official support and community channels.'})[page]}</p><Link className="promo-back-home" to="/">← Back to Home</Link></header>}
+    {page === "strategies" && <StrategiesPage />}
+    {page === "replay" && <StrategyReplayPage />}
+    {page !== "home" && page !== "strategies" && page !== "replay" && <header className="promo-subpage-hero"><span className="promo-kicker">ORBIQUANT · EXPLORE</span><h1>{({market:'Market Watch',features:'Explore the App',plans:'Plans & Pricing',community:'Our Community'})[page]}</h1><p>{({market:'Track the three headline indices with data available only from an authorised feed.',features:'Explore Orbiquant features planned for the official trading app.',plans:'Compare plans before the app launches; no payment is collected on this preview website.',community:'Connect with Orbiquant through our official support and community channels.'})[page]}</p><Link className="promo-back-home" to="/">← Back to Home</Link></header>}
     {page==='home'&&<div className="oq-reg-banner"><div><span className="promo-kicker">BE PART OF THE ORBIQUANT COMMUNITY</span><h2>Register now. <em>Stay informed.</em></h2><p>Keep your contact preference and broker interests in one account. Optional launch notifications—no trading on this site.</p></div><div className="oq-reg-actions"><Link to={user?"/account":"/register"} className="oq-cta">{user?"Open My Account":"Create Free Account"} ↗</Link><Link to={user?"/account":"/login"} className="oq-outline">{user?"Manage Preferences":"Already a member? Login"}</Link></div></div>}
     {page==='community'&&<><section className="promo-join-strip" id="community"><div className="promo-join-copy"><span className="promo-kicker">STAY CONNECTED</span><h2>Join the Orbiquant <em>community</em></h2><p>For customer care call 8103571528 or email support@orbiquant.in. Join our Telegram community for updates.</p></div><div className="promo-social-actions"><a className="promo-social-btn promo-whatsapp" href="https://wa.me/918103571528" target="_blank" rel="noopener noreferrer" aria-label="Chat with Orbiquant on WhatsApp"><WhatsAppIcon/> <span>WhatsApp · Chat with us ↗</span></a><ExternalLink className="promo-social-btn promo-telegram" href={config.telegram_url} onMissing={noTelegram}><TelegramIcon/> <span>Join Telegram ↗</span></ExternalLink></div></section>
     <div className="oq-care-details"><a href="tel:+918103571528">Customer Care: 8103571528</a><a href="mailto:support@orbiquant.in">Email: support@orbiquant.in</a><Link to="/terms">Terms &amp; Risk Disclosure</Link></div></>}
@@ -217,10 +285,51 @@ export default function PromoLanding({user,page='home'}){
       <label style={{display:'flex',gap:12,alignItems:'center',margin:'0 0 20px',flexWrap:'wrap'}}>Subscription broker:
         <select value={selectedBroker} onChange={e=>setSelectedBroker(e.target.value)} style={{padding:10,borderRadius:8}}>{['Zerodha','Angel One','Dhan','Kotak Neo'].map(b=><option key={b}>{b}</option>)}</select>
       </label>
-      <div className="promo-prices">{PLANS.map((p,i)=><article className={'promo-plan '+(i===2?'promo-plan-featured':'')} key={p.title}><span className="promo-plan-label">{i===2?'POPULAR PLAN':i===0?'EXPLORE':'FOR ACTIVE USERS'}</span><h3>{p.title}</h3><div className="promo-plan-price">{p.price}</div><span>{p.caption}</span><p>{p.details}</p><button className="promo-plan-btn" type="button" disabled={paymentBusy} onClick={()=>p.title==='Free Trial'?appPrompt():startRazorpayCheckout(p)}>{paymentBusy?'Please wait…':p.title==='Free Trial'?'Explore free trial':'Pay securely with Razorpay'}</button></article>)}</div>
+      <div className="promo-prices">
+        {PLANS.map((p,i)=>(
+          <article className={'promo-plan '+(i===2?'promo-plan-featured':'')} key={p.title}>
+            <span className="promo-plan-label">{i===2?'POPULAR PLAN':i===0?'EXPLORE':'FOR ACTIVE USERS'}</span>
+            <h3>{p.title}</h3>
+            <div className="promo-plan-price">{p.price}</div>
+            <span>{p.caption}</span>
+            <p>{p.details}</p>
+
+            {(p.title === 'Basic' || p.title === 'Pro') && (
+              <OrbiquantPlanStrategySelector
+                plan={p.title}
+                selected={planStrategies[p.title] || []}
+                onChange={(update) => setPlanStrategies(current => ({
+                  ...current,
+                  [p.title]: typeof update === 'function'
+                    ? update(current[p.title] || [])
+                    : update
+                }))}
+              />
+            )}
+
+            <button
+              className="promo-plan-btn"
+              type="button"
+              disabled={paymentBusy || (
+                (p.title === 'Basic' && (planStrategies.Basic || []).length === 0) ||
+                (p.title === 'Pro' && (planStrategies.Pro || []).length === 0)
+              )}
+              onClick={() => p.title === 'Free Trial'
+                ? appPrompt()
+                : startRazorpayCheckout({
+                    ...p,
+                    selectedStrategies: planStrategies[p.title] || []
+                  })
+              }
+            >
+              {paymentBusy ? 'Please wait…' : p.title === 'Free Trial' ? 'Explore free trial' : 'Pay securely with Razorpay'}
+            </button>
+          </article>
+        ))}
+      </div>
     </section>}
     {(page==='home'||page==='features')&&<section className="promo-app-cta"><span className="promo-kicker">THE NEXT CHAPTER OF ORBIQUANT</span><h2>Markets move fast.<br/><em>Be app-ready.</em></h2><p>Get launch information from our channels and discover the full platform when the mobile app is available.</p><button className="promo-cta-button" type="button" onClick={appPrompt}>Get Orbiquant on Google Play ↗</button></section>}
-    <footer className="promo-footer"><Brand compact/><Link to="/privacy" className="oq-privacy-link">Privacy & Contact Consent</Link><Link to="/terms" className="oq-privacy-link">Terms & Risk Disclosure</Link><a className="oq-privacy-link" href="tel:+918103571528">Customer Care: 8103571528</a><a className="oq-privacy-link" href="mailto:support@orbiquant.in">support@orbiquant.in</a><Link to={user?"/account":"/login"} className="oq-privacy-link">{user?"My Account":"Member Login"}</Link><span>© {new Date().getFullYear()} Orbiquant · Preview accounts only · No orders or payments here. No guaranteed returns.</span><button type="button" onClick={appPrompt}>Download the app ↗</button></footer>
+    <footer className="promo-footer"><Brand compact/><Link to="/privacy" className="oq-privacy-link">Privacy & Contact Consent</Link><Link to="/terms" className="oq-privacy-link">Terms & Risk Disclosure</Link><a className="oq-privacy-link" href="tel:+918103571528">Customer Care: 8103571528</a><a className="oq-privacy-link" href="mailto:support@orbiquant.in">support@orbiquant.in</a><Link to={user?"/account":"/login"} className="oq-privacy-link">{user?"My Account":"Member Login"}</Link><span>© {new Date().getFullYear()} Orbiquant · Preview accounts only · No orders or payments here. No guaranteed returns.</span><button type="button" onClick={appPrompt}>Download the app ↗</button><div style={{fontSize:"12px",color:"inherit",opacity:0.85,marginTop:"8px",textAlign:"center",overflowWrap:"anywhere"}}>CIN: U62013MP2026PTC088579</div></footer>
     <div className="promo-floating-app"><button type="button" onClick={appPrompt}>▶ &nbsp; Download App</button></div>
     {message&&<div role="status" className="promo-toast"><span>{message}</span><button onClick={()=>setMessage('')} aria-label="Dismiss">×</button></div>}
     <StoreModal open={modal} onClose={()=>setModal(false)} playUrl={config.play_store_url}/>

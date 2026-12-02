@@ -1,0 +1,25 @@
+# A single web service serves both React SPA and /api on the same URL.
+FROM node:22-alpine AS web_build
+WORKDIR /build/frontend
+COPY frontend/package*.json ./
+RUN npm install --no-audit --no-fund
+COPY frontend/ ./
+ENV VITE_API_BASE_URL="" VITE_PUBLIC_DEMO_MODE="true"
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY backend/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && \
+    useradd -r -u 10001 appuser
+COPY backend/app/ ./backend/app/
+# ORBIQUANT_PASSWORD_RESET_RELEASE_QA_V4
+COPY backend/tests/test_password_reset_release.py /tmp/test_password_reset_release.py
+RUN python /tmp/test_password_reset_release.py /app && rm /tmp/test_password_reset_release.py
+COPY --from=web_build /build/frontend/dist/ ./frontend/dist/
+ENV PYTHONPATH=/app/backend
+USER appuser
+EXPOSE 10000
+# Render injects PORT; app.promo_entry intentionally mounts NO database, trading, auth, or payment APIs.
+CMD ["sh", "-c", "exec uvicorn app.promo_entry:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --no-access-log"]

@@ -10,3 +10,5 @@ websockets>=14,<17
 
 # Transactional SMS OTP via IAM-authenticated AWS SNS (configure before production)
 boto3>=1.35,<2
+
+cryptography>=44.0

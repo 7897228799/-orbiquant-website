@@ -1,0 +1,3 @@
+# Orbiquant marketing website with optional preview accounts
+
+Site-wide premium dark/orange hover motion and 2.25-second Orbiquant opening splash. Original metallic Bull image retained, no MP4 charging/glass break. Four brokers shown as future **app integrations**. The website supports **registration/login and opt-in contact preferences** for interested users, but **no live trades, broker sign-ins or payments**. Google Play buttons open official app listing if one is configured; otherwise explain "coming soon". Social links require owner-supplied actual URLs. Market data requires licensed public-display feed; third-party widget may be delayed. See `START_HERE_HINDI.md`.

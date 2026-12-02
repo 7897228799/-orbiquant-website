@@ -1,0 +1,57 @@
+﻿# Orbiquant Fintech
+
+Private full-stack fintech source repository.
+
+## Technology
+
+- React / Vite frontend
+- Python / FastAPI backend
+- SQLite / PostgreSQL support
+- Firebase and Render configuration
+- Future AWS migration planned
+
+## Project structure
+
+- frontend/src/components: UI components
+- frontend/src/features: Feature modules
+- frontend/src/assets: Brand assets
+- frontend/public: Public files
+- backend/app: APIs and business services
+- backend/migrations: Database migrations
+- backend/tests: Automated tests
+- tools: Administration utilities
+- scripts: Development utilities
+- docs: Developer documentation
+
+## Local startup
+
+See START_HERE_HINDI.md and RUN_IN_VSCODE_HINDI.md.
+
+## Frontend build
+
+cd frontend
+npm ci
+npm run build
+
+## Backend syntax check
+
+python -m compileall backend/app
+
+## Documentation
+
+See docs/CODEBASE_MAP.md
+See docs/DEVELOPER_HANDOFF.md
+See docs/deployment/AWS.md
+
+## Security
+
+Never commit environment credentials, customer data,
+broker tokens or private databases.
+
+Live trading and payment availability must be verified
+against the actual deployed configuration.
+
+## Development
+
+Use feature, fix and refactor branches.
+Review and test changes before merging into main.

@@ -1,0 +1,410 @@
+{
+  "records": [
+    {
+      "date": "2025-12-02",
+      "strategy": "TrendArmor",
+      "net_pnl": 3576.39,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2025-12-09",
+      "strategy": "TrendArmor",
+      "net_pnl": -1959.55,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2025-12-16",
+      "strategy": "TrendArmor",
+      "net_pnl": 1595.63,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2025-12-23",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2025-12-30",
+      "strategy": "TrendArmor",
+      "net_pnl": 324.61,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-01-06",
+      "strategy": "TrendArmor",
+      "net_pnl": 274.08,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-01-13",
+      "strategy": "TrendArmor",
+      "net_pnl": -72.08,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-01-20",
+      "strategy": "TrendArmor",
+      "net_pnl": 3015.46,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-01-27",
+      "strategy": "TrendArmor",
+      "net_pnl": -1683.08,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-02-03",
+      "strategy": "TrendArmor",
+      "net_pnl": 2580.84,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-02-10",
+      "strategy": "TrendArmor",
+      "net_pnl": -1784.82,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-02-17",
+      "strategy": "TrendArmor",
+      "net_pnl": 2600.26,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-02-24",
+      "strategy": "TrendArmor",
+      "net_pnl": 3453.46,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-03-02",
+      "strategy": "TrendArmor",
+      "net_pnl": -1646.78,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-03-10",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-03-17",
+      "strategy": "TrendArmor",
+      "net_pnl": 3375.25,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-03-24",
+      "strategy": "TrendArmor",
+      "net_pnl": 3143.88,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-03-30",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-04-07",
+      "strategy": "TrendArmor",
+      "net_pnl": 3962.21,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-04-13",
+      "strategy": "TrendArmor",
+      "net_pnl": 3872.26,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-04-21",
+      "strategy": "TrendArmor",
+      "net_pnl": 2883.74,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-04-28",
+      "strategy": "TrendArmor",
+      "net_pnl": 1522.22,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-05-05",
+      "strategy": "TrendArmor",
+      "net_pnl": -1985.6,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-05-12",
+      "strategy": "TrendArmor",
+      "net_pnl": 2773.38,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-05-19",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-05-26",
+      "strategy": "TrendArmor",
+      "net_pnl": -2709.06,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-06-02",
+      "strategy": "TrendArmor",
+      "net_pnl": -2128.61,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-06-09",
+      "strategy": "TrendArmor",
+      "net_pnl": -1943.73,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-06-16",
+      "strategy": "TrendArmor",
+      "net_pnl": 842.61,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-06-23",
+      "strategy": "TrendArmor",
+      "net_pnl": -3094.65,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-06-30",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-07-07",
+      "strategy": "TrendArmor",
+      "net_pnl": -1687.94,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-07-14",
+      "strategy": "TrendArmor",
+      "net_pnl": 879.21,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-07-21",
+      "strategy": "TrendArmor",
+      "net_pnl": 566.22,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-07-28",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-08-04",
+      "strategy": "TrendArmor",
+      "net_pnl": 383.75,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-08-11",
+      "strategy": "TrendArmor",
+      "net_pnl": 204.77,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-08-18",
+      "strategy": "TrendArmor",
+      "net_pnl": 591.74,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-08-25",
+      "strategy": "TrendArmor",
+      "net_pnl": -2209.69,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-09-01",
+      "strategy": "TrendArmor",
+      "net_pnl": -1729.65,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-09-08",
+      "strategy": "TrendArmor",
+      "net_pnl": 1587.99,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-09-15",
+      "strategy": "TrendArmor",
+      "net_pnl": 2864.21,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-09-22",
+      "strategy": "TrendArmor",
+      "net_pnl": 1559.12,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-09-29",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-10-06",
+      "strategy": "TrendArmor",
+      "net_pnl": 2699.61,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-10-13",
+      "strategy": "TrendArmor",
+      "net_pnl": 3168.99,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-10-19",
+      "strategy": "TrendArmor",
+      "net_pnl": 2555.43,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-10-27",
+      "strategy": "TrendArmor",
+      "net_pnl": 0,
+      "status": "no_trade",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-02",
+      "strategy": "Decaymax",
+      "net_pnl": 33,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-02",
+      "strategy": "SleepTight",
+      "net_pnl": -750,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-02",
+      "strategy": "ThetaShield",
+      "net_pnl": 24534,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-02",
+      "strategy": "TrendArmor",
+      "net_pnl": 3343,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-03",
+      "strategy": "TrendArmor",
+      "net_pnl": 2889.53,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-17",
+      "strategy": "TrendArmor",
+      "net_pnl": -1932.44,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-23",
+      "strategy": "Decaymax",
+      "net_pnl": 2306,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-23",
+      "strategy": "SleepTight",
+      "net_pnl": 746,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-23",
+      "strategy": "ThetaShield",
+      "net_pnl": 1500,
+      "status": "result",
+      "source": "backtest"
+    },
+    {
+      "date": "2026-11-23",
+      "strategy": "TrendArmor",
+      "net_pnl": 3533.15,
+      "status": "result",
+      "source": "backtest"
+    }
+  ]
+}

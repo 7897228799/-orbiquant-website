@@ -1,0 +1,34 @@
+ORBIQUANT - COMPLETE VS CODE LOCAL WEBSITE
+=========================================
+
+1) ZIP par RIGHT CLICK -> Extract All -> Extract dabayein.
+   IMPORTANT: ZIP ke andar files mat chalayein.
+2) VS Code open karein -> File -> Open Folder.
+   Extracted 'Orbiquant-VSCode-Ready' folder select karein.
+3) VS Code mein Terminal -> Run Task -> Start Orbiquant (install + launch).
+   Shortcut: Ctrl+Shift+B (default build task).
+   Alternative: VS Code terminal me sirf yeh chalayein:
+      py -3 START_ORBIQUANT.py
+4) First run par internet chahiye. Setup Python packages aur npm packages install karega.
+   Python 3.10+ aur Node.js LTS installed hone chahiye.
+5) Website Chrome me auto-open hogi. Normal URL http://127.0.0.1:5173
+   API: http://127.0.0.1:8000/api/health
+6) Terminal open rakhein. Band karne ke liye Ctrl+C dabayein.
+
+Ye version:
+- Orbiquant original Bull, cinematic intro, dark promo UI
+- Signup/login, user broker-interest preferences, 4 brokers showcase
+- Performance page: aapki asli broker-trades ki CSV import se statistics
+- Market Explorer: broker credentials ke bina prices show nahin hongi
+- Broker execution / real-money trading / payments DISABLED.
+
+NO .BAT file: Windows Smart App Control ko disable karne ki zarurat nahin.
+ALERT: Kisi bhi downloaded code ko execute karne se pahle antivirus scan karna theek hai.
+
+SAFE PRIVACY:
+- backend/.env launch par locally create hoti hai; GitHub par upload na karein.
+- broker tokens/passwords chat ya public website par mat bhejein.
+- user login info local backend/data/promo_leads.sqlite3 me save hota hai.
+- Backend production/Render par aise local config ke saath deploy mat karein.
+
+ERROR aane par VS Code TERMINAL ki last 15-20 lines ka screenshot bhejein.

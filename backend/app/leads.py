@@ -79,7 +79,7 @@ with engine.begin() as conn:
         conn.execute(text('CREATE UNIQUE INDEX IF NOT EXISTS ix_promo_users_phone ON promo_users (phone)'))
 router = APIRouter(prefix='/api/auth', tags=['promo-account'])
 ph = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=2)
-BROKERS = {'Zerodha','Angel One','Dhan','Motilal Oswal'}
+BROKERS = {'Zerodha','Angel One','Dhan','Kotak Neo'}
 COOKIE = 'orbiquant_promo_session'
 # Best-effort in-memory abuse throttle; add edge WAF/CAPTCHA before mass public rollout.
 RATE = {}

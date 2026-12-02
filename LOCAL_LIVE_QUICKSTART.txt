@@ -1,0 +1,9 @@
+ORBIQUANT LOCAL LIVE TEST
+
+1) IMPORTANT: Existing authorised broker session resides in YOUR OLD PROJECT/backend/.env. This ZIP never contains credentials. If you changed folders, copy backend/.env privately from old project into this project/backend/.env, OR run py -3 CONFIGURE_ANGEL_ONE_LOCAL.py to authorise this version. Never upload .env.
+2) Stop old backend and Vite processes (Ctrl+C) to avoid launching another project.
+3) In VS Code open Orbiquant-Original-4Brokers, run: py -3 START_ORBIQUANT.py
+4) New terminal: py -3 CHECK_LOCAL_MARKET.py
+5) Visit http://127.0.0.1:5173/markets and select Angel One; homepage at http://127.0.0.1:5173.
+6) JWT login successful does not prove the market stream is subscribed. Check status for Connected / Feed error. Only real ticks appear, no mocked prices. On exchange closure, ticks can be absent.
+7) This is a private localhost feed; not licensed for public redistribution.

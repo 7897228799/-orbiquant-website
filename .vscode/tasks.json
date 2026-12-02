@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Orbiquant Website (install + launch)",
+      "type": "process",
+      "command": "py",
+      "args": ["-3", "${workspaceFolder}/START_ORBIQUANT.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+      "problemMatcher": [],
+      "group": {"kind": "build", "isDefault": true}
+    },
+    {
+      "label": "Install Frontend Dependencies + Build",
+      "type": "shell",
+      "command": "npm install && npm run build",
+      "options": {"cwd": "${workspaceFolder}/frontend"},
+      "presentation": {"reveal": "always"},
+      "problemMatcher": []
+    }
+  ]
+}

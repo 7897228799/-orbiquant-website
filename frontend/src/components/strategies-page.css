@@ -1,0 +1,97 @@
+.oq-strategies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.oq-strategy-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #343542;
+  border-top-color: #96532e;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1a1c25, #111319);
+  color: #f5f6f8;
+}
+
+.oq-strategy-card h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.2;
+}
+
+.oq-strategy-card header p {
+  margin: 0;
+  color: #ced2dc;
+  line-height: 1.5;
+}
+
+.oq-strategy-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.oq-strategy-categories li {
+  padding: 5px 9px;
+  border: 1px solid #704832;
+  border-radius: 6px;
+  background: #2b211e;
+  color: #ffc194;
+  font-size: 0.78rem;
+}
+
+.oq-strategy-card dl {
+  display: grid;
+  gap: 15px;
+  margin: auto 0 0;
+}
+
+.oq-strategy-card dt {
+  margin-bottom: 4px;
+  color: #aeb4c0;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+
+.oq-strategy-card dd {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.oq-strategy-capital {
+  padding-top: 14px;
+  border-top: 1px solid #343542;
+}
+
+.oq-strategy-capital strong {
+  color: #ffad73;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.oq-strategy-capital small {
+  display: block;
+  color: #aeb4c0;
+  line-height: 1.5;
+}
+
+.promo-nav .public-nav-links a[aria-current="page"] {
+  color: #ffad73;
+}
+
+.oq-user-nav nav {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 680px) {
+  .oq-strategies-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
