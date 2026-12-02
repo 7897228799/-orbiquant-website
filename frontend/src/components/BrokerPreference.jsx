@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { BROKERS } from '../lib/constants';
 
-export const BROKERS = ['Zerodha', 'Angel One', 'Dhan', 'Kotak Neo'];
+export { BROKERS };
 
 const temporaryBrokerChoices = new Map();
 const fieldStyle = { display: 'grid', gap: 6 };

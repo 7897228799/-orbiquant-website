@@ -12,8 +12,11 @@ Private full-stack fintech source repository.
 
 ## Project structure
 
-- frontend/src/components: UI components
-- frontend/src/features: Feature modules
+- frontend/src/app: root component and route table
+- frontend/src/components: shared UI components
+- frontend/src/context: React context providers
+- frontend/src/features: feature modules (promo, auth, account, brokers, legal, replay)
+- frontend/src/lib: API client and shared constants
 - frontend/src/assets: Brand assets
 - frontend/public: Public files
 - backend/app: APIs and business services

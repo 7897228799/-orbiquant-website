@@ -4,7 +4,7 @@ Generated: 2026-11-23T09:50:33.530Z
 
 ## Core architecture
 
-- **Frontend:** React/Vite, `frontend/src`; routes composed from `App.jsx` or routing modules.
+- **Frontend:** React/Vite, `frontend/src`; root composition in `app/App.jsx`, route table in `app/AppRoutes.jsx`.
 - **Backend:** FastAPI, `backend/app`; do not assume that all local routes are deployed to Render.
 - **Public hosting:** Firebase, config in `frontend/firebase.json`.
 - **Backtest data:** Manually published historical Net P&L is separate from synthetic Replay visuals.
@@ -14,31 +14,60 @@ Generated: 2026-11-23T09:50:33.530Z
 
 | Path | Responsibility |
 |---|---|
-| `frontend/src/AnalyticsConsent.jsx` | Shared component / supporting module |
-| `frontend/src/App.jsx` | App root and route composition |
-| `frontend/src/account.css` | Styles and presentation |
-| `frontend/src/components/Brand.jsx` | Shared component / supporting module |
-| `frontend/src/components/BrokerPreference.jsx` | Broker selection and connection interface |
-| `frontend/src/components/Hero3D.css` | Cinematic animation / visual assets |
-| `frontend/src/components/PerformanceDashboard.jsx` | Shared component / supporting module |
-| `frontend/src/components/PrivateMarketExplorer.jsx` | Shared component / supporting module |
-| `frontend/src/components/PromoHero.jsx` | Marketing / public pages |
-| `frontend/src/components/PromoLanding.jsx` | Marketing / public pages |
-| `frontend/src/components/RouteTransition.jsx` | Shared component / supporting module |
-| `frontend/src/components/StrategiesPage.jsx` | Shared component / supporting module |
-| `frontend/src/components/strategies-page.css` | Styles and presentation |
-| `frontend/src/features/brokers/OrbiquantBrokerHub.jsx` | Broker selection and connection interface |
-| `frontend/src/features/brokers/orbiquant-broker-hub.css` | Broker selection and connection interface |
-| `frontend/src/features/replay/ReplayCandleChart.jsx` | Public illustrative replay UI / historical result display |
+| `frontend/src/main.jsx` | Frontend entrypoint; mounts `App` and global footer/CIN |
+| `frontend/src/AnalyticsConsent.jsx` | Cookie-consent gate for Google Analytics |
+| `frontend/src/app/App.jsx` | Root composition: router, auth provider, intro, transitions |
+| `frontend/src/app/AppRoutes.jsx` | Route table and protected-route wrapping |
+| `frontend/src/context/AuthContext.jsx` | Session state, refresh and logout provider |
+| `frontend/src/lib/api.js` | Shared JSON fetch client for the FastAPI backend |
+| `frontend/src/lib/constants.js` | Brokers, indices, company details, plans, strategy limits |
+| `frontend/src/components/Brand.jsx` | Logo component |
+| `frontend/src/components/BrokerPreference.jsx` | Broker selection helpers, query state and localStorage |
+| `frontend/src/components/GuestLayout.jsx` | Shared shell for auth, account and legal pages |
+| `frontend/src/components/SplashIntro.jsx` | Cinematic first-load intro |
+| `frontend/src/components/PromoHero.jsx` | Homepage hero and `TradingBullStage` |
+| `frontend/src/components/PromoLanding.jsx` | Marketing page shell; composes promo sections |
+| `frontend/src/components/PerformanceDashboard.jsx` | Performance page with CSV import and equity chart |
+| `frontend/src/components/PrivateMarketExplorer.jsx` | Protected market explorer with WebSocket/local feed |
+| `frontend/src/components/PasswordRecovery.jsx` | OTP-based `/forgot-password` flow |
+| `frontend/src/components/RouteTransition.jsx` | Scroll restoration and page titles |
+| `frontend/src/components/StrategiesPage.jsx` | Public strategy catalogue |
+| `frontend/src/features/auth/AuthForm.jsx` | Sign-in and registration form |
+| `frontend/src/features/auth/ResetPasswordPage.jsx` | Token-based password reset |
+| `frontend/src/features/auth/Protected.jsx` | Authentication guard |
+| `frontend/src/features/account/AccountPage.jsx` | Signed-in account preferences |
+| `frontend/src/features/brokers/BrokersPage.jsx` | Public broker ecosystem preview |
+| `frontend/src/features/legal/PrivacyPage.jsx` | Privacy and contact choices |
+| `frontend/src/features/promo/usePromoMotion.js` | Reveal, pointer and scroll-progress effects |
+| `frontend/src/features/promo/promoData.js` | Public config defaults and subpage copy |
+| `frontend/src/features/promo/PromoIcons.jsx` | WhatsApp and Telegram icons |
+| `frontend/src/features/promo/ExternalLink.jsx` | External-link button with missing-link handler |
+| `frontend/src/features/promo/PromoNavbar.jsx` | Marketing navigation and mobile menu |
+| `frontend/src/features/promo/MarketOverview.jsx` | Market watch section and live-feed handling |
+| `frontend/src/features/promo/TradingViewTape.jsx` | Index price strip |
+| `frontend/src/features/promo/PlansSection.jsx` | Plan grid and checkout actions |
+| `frontend/src/features/promo/PlanStrategySelector.jsx` | Strategy selection with per-plan limits |
+| `frontend/src/features/promo/FeaturesSection.jsx` | Feature grid |
+| `frontend/src/features/promo/BrokerIntegrationPreview.jsx` | Homepage broker cards |
+| `frontend/src/features/promo/CommunitySection.jsx` | Community and contact strip |
+| `frontend/src/features/promo/SubpageHero.jsx` | Heading block for secondary pages |
+| `frontend/src/features/promo/RegistrationBanner.jsx` | Homepage registration CTA |
+| `frontend/src/features/promo/AppCtaSection.jsx` | Closing app CTA |
+| `frontend/src/features/promo/PromoFooter.jsx` | Marketing footer |
+| `frontend/src/features/promo/StoreModal.jsx` | App-store download prompt |
 | `frontend/src/features/replay/StrategyReplayPage.jsx` | Public illustrative replay UI / historical result display |
+| `frontend/src/features/replay/ReplayCandleChart.jsx` | Public illustrative replay UI / historical result display |
 | `frontend/src/features/replay/replayCalendar.js` | Public illustrative replay UI / historical result display |
-| `frontend/src/features/replay/strategy-replay.css` | Public illustrative replay UI / historical result display |
 | `frontend/src/features/replay/strategyReplayData.js` | Public illustrative replay UI / historical result display |
 | `frontend/src/features/replay/usePublishedReplayPnl.js` | Public illustrative replay UI / historical result display |
-| `frontend/src/main.jsx` | Frontend entrypoint |
-| `frontend/src/performance.css` | Styles and presentation |
-| `frontend/src/promo.css` | Marketing / public pages |
-| `frontend/src/styles.css` | Styles and presentation |
+| `frontend/src/styles.css` | Global styles and design tokens |
+| `frontend/src/promo.css` | Marketing and public-page styles |
+| `frontend/src/account.css` | Auth, account and legal page styles |
+| `frontend/src/performance.css` | Performance page styles |
+| `frontend/src/components/Hero3D.css` | Cinematic animation / visual assets |
+| `frontend/src/components/strategies-page.css` | Strategy catalogue styles |
+| `frontend/src/components/password-recovery.css` | Password recovery styles |
+| `frontend/src/features/replay/strategy-replay.css` | Replay page styles |
 
 ## Backend file inventory
 
@@ -69,9 +98,14 @@ Generated: 2026-11-23T09:50:33.530Z
 
 ## Where to change things
 
-- Replay chart/calendar/P&L: `frontend/src/features/replay/` if relocated, otherwise `frontend/src/components/`.
-- Broker Hub: `frontend/src/features/brokers/` if relocated, otherwise `frontend/src/components/`.
+- Routes and page composition: `frontend/src/app/AppRoutes.jsx`.
+- Homepage and public marketing sections: `frontend/src/features/promo/`.
+- Auth, account and legal pages: `frontend/src/features/auth/`, `frontend/src/features/account/`, `frontend/src/features/legal/`.
+- Replay chart/calendar/P&L: `frontend/src/features/replay/`.
+- API access and shared values: `frontend/src/lib/api.js`, `frontend/src/lib/constants.js`.
 - Auth or payments: trace route, API client, then backend; never patch only the UI.
 - SEO: `frontend/scripts/build-seo-pages.cjs` (when present).
+
+**Retired in 2026-12 refactor:** the old monolithic `frontend/src/App.jsx` and the inline components previously inside `PromoLanding.jsx`. Their behavior now lives in the modules above.
 
 **Generated inventory only:** confirm actual imports and route guards before modifying a component.
