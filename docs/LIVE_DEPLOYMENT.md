@@ -18,7 +18,7 @@ GitHub deployment.
 | Live HTML `last-modified` | 2026-12-02 09:25 UTC |
 
 The canonical source repository for this code family is
-**`https://github.com/7897228799/-orbiquant-website`** (branch `main`).
+**`https://github.com/7897228799/orbiquant-trading`** (branch `main`).
 `https://github.com/7897228799/orbiquant-platform` is an unrelated, older Tailwind landing
 page (`orbiquant-landing`) and is not the source of `orbiquant.in`.
 
