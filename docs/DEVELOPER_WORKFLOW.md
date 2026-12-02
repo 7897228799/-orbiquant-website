@@ -2,23 +2,28 @@
 
 ## First steps
 
-1. Read `docs/CODEBASE_MAP.md` and `.orbiquant-reports/ORBIQUANT_FINAL_PRO_REFACTOR.md`.
-2. In `frontend/`, use `npm ci` when lockfile exists, then `npm run build`.
+1. Read the root README, `docs/CODEBASE_MAP.md` and `docs/LIVE_DEPLOYMENT.md`.
+2. In `frontend/`, use `npm ci` and `npm run build`.
 3. In `backend/`, create an isolated Python environment and install `requirements.txt`.
-4. Check `frontend/firebase.json`, existing FastAPI entrypoint and Render environment independently.
+4. Check the Firebase project, FastAPI entrypoint, and actual Render service independently.
+5. Run `node scripts/orbiquant-code-audit.cjs` from the repository root for a local inventory. The generated reports are intentionally ignored, not required onboarding files.
 
 ## Code quality rules
 
-- React: one reusable component/hook per file; keep pages in feature folders and routes in the app root.
-- Python: keep API routers, auth, business logic and broker adapters separate; never execute arbitrary pasted strategy code in a public web worker.
-- Use normal names, narrow functions, explicit error states and consistent formatting. Remove comments only if they do not explain a business rule.
-- Do not mix synthetic demo trades with manually published historical backtest performance.
-- Do not claim broker tokens auto-renew without verifying each provider's API contract.
+- React: one reusable component or hook per file; keep pages in feature folders and routes in the app root.
+- Python: separate routers, authentication, business logic and broker adapters; do not execute arbitrary pasted strategy code in a public web worker.
+- Use clear names, narrow functions, explicit errors and consistent formatting.
+- Do not mix synthetic demo trades with manually published historical performance.
+- Do not claim broker tokens auto-renew without verifying provider contracts.
+- Delete code only after checking imports, route entrypoints, scripts, static assets and tests.
 
 ## Production guardrails
 
 - Paper trading only. No real order placement by default.
-- Do not change credentials, customer data, migration history, payment IDs or access controls in a style cleanup.
-- Never commit `.env`, `.pem`, tokens or local P&L/admin databases.
-- Build success is not enough: verify routes, Login/Signup, checkout, Replay, Admin and mobile.
-- Run `git diff --check` and inspect diffs before committing or deploying.
+- Preserve credentials, customer records, migration history, payment IDs and access controls.
+- Never commit environment secrets, tokens or local databases.
+- Verify login, signup, checkout, Replay, admin and mobile behavior in a non-production environment.
+- Run build and test checks and inspect the diff before committing.
+- Do not merge or deploy just to synchronize GitHub. Verify live release provenance separately.
+
+See the root `CONTRIBUTING.md` for the review checklist.
