@@ -31,7 +31,7 @@ try:
     with patch('app.password_reset.send_reset_email', side_effect=lambda email,code: sent.append((email,code))):
         with TestClient(app) as client:
             r = client.post('/api/auth/register', json={
-                'email':'qa@example.test', 'name':'QA Tester',
+                'email':'qa@example.test', 'name':'QA Tester', 'phone':'9876543210',
                 'password':'OldPassword#1234', 'contact_opt_in':False
             })
             assert r.status_code == 201, r.text
