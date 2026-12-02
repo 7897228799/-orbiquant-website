@@ -6,7 +6,7 @@ Generated: 2026-11-23T09:50:33.530Z
 
 - **Frontend:** React/Vite, `frontend/src`; root composition in `app/App.jsx`, route table in `app/AppRoutes.jsx`.
 - **Backend:** FastAPI, `backend/app`; do not assume that all local routes are deployed to Render.
-- **Public hosting:** Firebase, config in `frontend/firebase.json`.
+- **Public hosting:** Firebase Hosting project `orbiquant-e87d6`, serving `frontend/dist`. See `docs/LIVE_DEPLOYMENT.md`.
 - **Backtest data:** Manually published historical Net P&L is separate from synthetic Replay visuals.
 - **Broker integrations:** Four brokers are available as selections; a UI option does **not** prove authenticated API connectivity.
 
@@ -105,6 +105,7 @@ Generated: 2026-11-23T09:50:33.530Z
 - API access and shared values: `frontend/src/lib/api.js`, `frontend/src/lib/constants.js`.
 - Auth or payments: trace route, API client, then backend; never patch only the UI.
 - SEO: `frontend/scripts/build-seo-pages.cjs` (when present).
+- Deployment and live-only patches: `docs/LIVE_DEPLOYMENT.md`, `deploy/firebase/live-patches/`.
 
 **Retired in 2026-12 refactor:** the old monolithic `frontend/src/App.jsx` and the inline components previously inside `PromoLanding.jsx`. Their behavior now lives in the modules above.
 

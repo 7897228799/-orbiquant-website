@@ -1,0 +1,5 @@
+
+.promo-top-strip > span:nth-child(2):not(.promo-no-trades) {
+ display: none !important;
+ visibility: hidden !important;
+}

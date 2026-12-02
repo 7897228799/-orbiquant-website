@@ -24,6 +24,7 @@ Private full-stack fintech source repository.
 - backend/tests: Automated tests
 - tools: Administration utilities
 - scripts: Development utilities
+- deploy: Deployment notes and files served only by the live host
 - docs: Developer documentation
 
 ## Local startup
@@ -44,6 +45,7 @@ python -m compileall backend/app
 
 See docs/CODEBASE_MAP.md
 See docs/DEVELOPER_HANDOFF.md
+See docs/LIVE_DEPLOYMENT.md
 See docs/deployment/AWS.md
 
 ## Security
