@@ -29,7 +29,7 @@ function AuthProvider({children}){
   const logout=async()=>{try{await api('/api/auth/logout',{method:'POST'});}finally{setUser(null);}};
   return <AuthContext.Provider value={{user,setUser,loading,logout,refresh}}>{children}</AuthContext.Provider>;
 }
-export function useAuth(){return useContext(AuthContext)}
+function useAuth(){return useContext(AuthContext)}
 
 function SplashIntro(){
   // Play the cinematic intro on EVERY full page load/refresh (not only the first visit).

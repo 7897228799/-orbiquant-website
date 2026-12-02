@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import ForeignKey, Integer, String, DateTime, select
 from sqlalchemy.orm import Mapped, mapped_column, Session
-from .leads import Base, DB, engine, User, current_user, get_db
+from .leads import Base, engine, User, current_user, get_db
 router=APIRouter(prefix="/api/payments",tags=["payments"])
 PLANS={"Basic":100000,"Pro":150000}  # INR paise, monthly, per broker
 BROKERS={"Zerodha","Angel One","Dhan","Kotak Neo"}

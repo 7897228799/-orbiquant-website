@@ -1,7 +1,7 @@
 import os
 import json
 from datetime import datetime
-from cryptography.fernet import Fernet, InvalidToken
+from cryptography.fernet import Fernet
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import Integer, String, DateTime, ForeignKey, UniqueConstraint, select

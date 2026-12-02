@@ -4,7 +4,6 @@ For market display, operator must provide a commercially licensed public-display
 The configured endpoint must return JSON matching docs/PROMO_FEED_CONTRACT.md.
 No broker customer credentials are accepted or loaded by this app.
 """
-import asyncio
 import json
 import os
 from datetime import datetime, timezone

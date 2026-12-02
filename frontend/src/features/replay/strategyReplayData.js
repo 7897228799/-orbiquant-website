@@ -1,4 +1,4 @@
-export const replayBrokeragePerOrder = 24;
+const replayBrokeragePerOrder = 24;
 
 export const replayStrategies = [
   { id: 'thetashield', name: 'ThetaShield', entry: 3, exit: 14, orders: 8,
