@@ -1,56 +1,10 @@
-.env
-.env.*
-!.env.example
-**/.env
-**/.env.*
-**/.venv/
-**/venv/
-**/__pycache__/
-**/*.pyc
-**/node_modules/
-**/dist/
-**/*.db
-**/*.sqlite
-**/*.sqlite3
-**/*.pem
-**/*.key
-**/*.p12
-**/*.pfx
-**/credentials.json
-**/service-account*.json
-**/firebase-adminsdk*.json
-
-
-# ORBIQUANT private local reports (managed by cleanup)
-.orbiquant-reports/
-**/__pycache__/
-**/.pytest_cache/
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# ORBIQUANT local privacy rules
-.orbiquant-reports/
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-**/__pycache__/
-**/.pytest_cache/
-# =====================================
-# ORBIQUANT MASTER - SECURITY & CLEANUP
-# =====================================
-
-# Dependencies
+# Dependencies and local environments
 node_modules/
 .venv/
 venv/
 .orbiquant-reset-qa-venv/
 
-# Generated files
+# Generated builds and caches
 dist/
 build/
 __pycache__/
@@ -59,25 +13,28 @@ __pycache__/
 .cache/
 .pytest_cache/
 
-# Environment and credentials
+# Environment files and credentials (sanitized templates may be tracked)
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 *.p12
+*.pfx
+credentials.json
+*credentials*.json
 *service-account*.json
 *serviceAccount*.json
-*credentials*.json
+firebase-adminsdk*.json
 
-# Private databases
+# Local databases and private data
+*.db
 *.sqlite
 *.sqlite3
-*.db
 backend/data/
 **/private/
 
-# Reports and backups
+# Local reports, backups, and logs
 .orbiquant-reports/
 *_backup/
 *_backups/
